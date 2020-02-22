@@ -1,7 +1,6 @@
 # Precise Types and Type Functions
 ## Native Types
 Precise defines the following built-in types. These types are members of the _precise_ namespace (namespaces will be defined shortly)
-
 | Type     | Default Size | Description                                                    |
 |----------|--------------|----------------------------------------------------------------|
 | char     | 8            | An ASCII character                                             |
@@ -9,6 +8,8 @@ Precise defines the following built-in types. These types are members of the _pr
 | string   | variable     | A sequence of char or unicode                                  |
 | int      | 32           | A signed integer                                               |
 | unsigned | 32           | An unsigned integer                                            |
+| float    | 64           | A floating point value                                         |
+| decimal  | 64           | A fixed point decimal value                                    |
 | bool     | 8            | Logical true or false                                          |
 | vector   | variable     | A dynamic sequence of values                                   |
 | map      | variable     | A one to one key-value mapping                                 |
