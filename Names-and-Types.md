@@ -15,6 +15,7 @@ Precise defines the following built-in types. These types are members of the _pr
 | set      | variable     | A sequence of values without duplicates                        |
 | multimap | variable     | A one to many mapping                                          |
 | multiset | variable     | A sequence of values that counts the number of distinct values |
+| struct   | variable     | An collection of named fields - an object                      |
 
 ## Types Functions and Traits
 
@@ -48,7 +49,8 @@ In a real application we are often confronted with cases where we require an int
 | elem  | The valid set of values                            | char, unicode, string, int, unsigned, set, multiset |
 | unit  | Associate a named unit of measure.                 | All types                                           |
 | key   | Designate the key type of a key-value type         | map, multimap                                       |
-| value | Designate the value type                           | map, multimap, set, multiset, vector                |
+| value | Designate the value type                           | map, multimap, set, multiset, vector               |              
+|length | The max number of values                           | string, vector, set, multiset, map, multimap|
 
 
 ## Variables
