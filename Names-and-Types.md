@@ -51,5 +51,21 @@ In a real application we are often confronted with cases where we require an int
 | value | Designate the value type                           | map, multimap, set, multiset, vector                |
 
 
+## Names and Variables
+In the examples above we used variables to demonstrate how use type to create a model of some value which is associated with a symbol. These symbols are called variables. It was not just for sake of expediency that we choose short symbols like x, x1 and so on. Precise specifically restricts variables to single letter symbols rolled by zero or more decimal digits. Hence these are all variables: x, y, z1, x2222 but foo is not a variable (though it may be a name -- more on that later)
+
+Variables in _precise_ play a very specific role. They are used as scratch values when you need to refer to a value in a piece if code so that you can manipulate it in some way (modify, pass to a function, assign the result of a function). As such variables are the familiar constructs you see in all high-level languages. 
+
+As the examples above demonstrated, variables have types which constrain the kinds of values they can have. A variable can not be used unless it is given a type. The are two ways a variable can be associated with a type.
+
+### By Declaration
+`a6 : int`
+
+`s3 : string(len(6)) `
+
+### By Definition
+`i1 = 6`
+ 
+`s4 = "Hello World!"`
 
  
