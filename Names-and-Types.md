@@ -36,8 +36,19 @@ In a real application we are often confronted with cases where we require an int
 
 `x3 : int(elem(1,3,5,7)) //x3 is modeled by a integer with values in the set {1,3,5,7}` 
 
-`q : int(unit("qty")) //q is an integer modeled by an integer with units we call "qty"
+`q : int(unit("qty")) //q is an integer modeled by an integer with units we call "qty"`
 
+## Built-in traits
+
+| Trait | Description                                        | Used By Types                                       |
+|-------|----------------------------------------------------|-----------------------------------------------------|
+| size  | The number of bits that constrain the legal values | unicode, int, unsigned, float                       |
+| min   | The minimum allowed value.                         | int, unsigned, float                                |
+| max   | The maximum allowed value                          | int, unsigned, float                                |
+| elem  | The valid set of values                            | char, unicode, string, int, unsigned, set, multiset |
+| unit  | Associate a named unit of measure.                 | All types                                           |
+| key   | Designate the key type of a key-value type         | map, multimap                                       |
+| value | Designate the value type                           | map, multimap, set, multiset, vector                |
 
 
 
