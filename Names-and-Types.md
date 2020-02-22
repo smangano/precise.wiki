@@ -51,8 +51,8 @@ In a real application we are often confronted with cases where we require an int
 | value | Designate the value type                           | map, multimap, set, multiset, vector                |
 
 
-## Names and Variables
-In the examples above we used variables to demonstrate how use type to create a model of some value which is associated with a symbol. These symbols are called variables. It was not just for sake of expediency that we choose short symbols like x, x1 and so on. Precise specifically restricts variables to single letter symbols rolled by zero or more decimal digits. Hence these are all variables: x, y, z1, x2222 but foo is not a variable (though it may be a name -- more on that later)
+## Variables
+In the examples above we used variables to demonstrate how use type to create a model of some value which is associated with a symbol. These symbols are called variables. It was not just for sake of expediency that we choose short symbols like x, x1 and so on. Precise specifically restricts variables to single lower case letter symbols rolled by zero or more decimal digits. Hence these are all variables: x, y, z1, x2222 but foo is not a variable (though it may be a name -- more on that later)
 
 Variables in _precise_ play a very specific role. They are used as scratch values when you need to refer to a value in a piece if code so that you can manipulate it in some way (modify, pass to a function, assign the result of a function). As such variables are the familiar constructs you see in all high-level languages. 
 
@@ -68,4 +68,52 @@ As the examples above demonstrated, variables have types which constrain the kin
  
 `s4 = "Hello World!"`
 
- 
+ `h : string(len(12)) = "Hello World!" 
+
+### Variables exist within a scope
+A variable is unique with in a scope. A scope is a body of a function, a loop or a block. There is no such thing as a global variable in _Precise_ but don't worry you won't need them -- See _Registry_.
+
+## Names and Namespaces
+The reason variables have such a constrained form in Precise is that longer identifiers are reserved for Names. The distinction between names and variables is very important. All of the expressiveness, precision and automation _Precise_ provides comes from the use of names.
+
+Names are symbols that contain 1 or more letters (unicode is allowed) and blanks #. Digits and underscores are not allowed in names. Names cannot end in a blank #. Note that a single character name must be an upper case letter otherwise it would be a variable. 
+
+Here are some examples of names:
+
+qty
+Big#Brown#Fox
+The#box
+
+Names are case insensitive. These are all the same name: 
+Order, order, oRdEr.
+
+Names are unique to a namespace including all nested scopes with a namespace. Names are brought into existence by declaring them within a namespace. Once a name is declared it can not be redeclared anywhere in the same namespace. Its precise type and associated type traits is fixed at the point of first declaration.
+
+namespace Alphaville
+{
+   OrderId : string(maxlen(64)) 
+   Qty : unsigned(size(32), unit("share"), max(999,999,999))
+   Price : decimal(precision(10,4), unit("currency/share"))
+   Order : struct {OrderId, Qty, Price} 
+}        
+
+Names can be build out of other names in several ways. One way is by a struct, which collects up several names into a new type. Another is by acting as models themselves.
+
+namespace Alphaville
+{
+  OrderQty : Qty
+  CancelQty : Qty
+  ExecQty : Qty
+  Order : struct {OrderId, Qty, CancelQty, ExecQty, Price }
+
+  cost(Qty, Price) : Currency 
+  {
+    return Qty * Price ;
+  }
+
+  o1 = {OrderQty(100), Price(10.00), OrderId("1")}  
+  print cost(o1 for OrderQty) 
+}
+
+
+
