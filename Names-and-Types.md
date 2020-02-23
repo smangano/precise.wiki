@@ -34,11 +34,11 @@ Here size is a precise trait. There are many built-in traits in precise as we wi
 
 In a real application we are often confronted with cases where we require an integer but our requirements dictate that this integer only take specific values. Precise provides traits to express these constraints.
 
-`x2 : int(min(-1), max(32)) //x2 is modeled by an integer between -1 and 32`
 
-`x3 : int(elem(1,3,5,7)) //x3 is modeled by a integer with values in the set {1,3,5,7}` 
+    x2 : int(min(-1), max(32)) //x2 is modeled by an integer between -1 and 32  
+    x3 : int(elem(1,3,5,7)) //x3 is modeled by a integer with values in the set {1,3,5,7} 
+    q : int(unit("qty")) //q is an integer modeled by an integer with units we call "qty"  
 
-`q : int(unit("qty")) //q is an integer modeled by an integer with units we call "qty"`
 
 ## Built-in traits
 
@@ -62,16 +62,18 @@ Variables in _precise_ play a very specific role. They are used as scratch value
 As the examples above demonstrated, variables have types which constrain the kinds of values they can have. A variable can not be used unless it is given a type. The are two ways a variable can be associated with a type.
 
 ### By Declaration
-`a6 : int`
+    a6 : int 
 
-`s3 : string(len(6)) `
+    s3 : string(len(6))
+
 
 ### By Definition
-`i1 = 6`
- 
-`s4 = "Hello World!"`
+    i1 = 6 
+     
+    s4 = "Hello World!"
+    
+    h : string(len(12)) = "Hello World!" 
 
- `h : string(len(12)) = "Hello World!" 
 
 ### Variables exist within a scope
 A variable is unique with in a scope. A scope is a body of a function, a loop or a block. There is no such thing as a global variable in _Precise_ but don't worry you won't need them -- See _Registry_.
@@ -92,31 +94,31 @@ Order, order, oRdEr.
 
 Names are unique to a namespace including all nested scopes with a namespace. Names are brought into existence by declaring them within a namespace. Once a name is declared it can not be redeclared anywhere in the same namespace. Its precise type and associated type traits is fixed at the point of first declaration.
 
-namespace Alphaville
-{
-   OrderId : string(maxlen(64)) 
-   Qty : unsigned(size(32), unit("share"), max(999,999,999))
-   Price : decimal(precision(10,4), unit("currency/share"))
-   Order : struct {OrderId, Qty, Price} 
-}        
+    namespace Alphaville
+    {
+       OrderId : string(maxlen(64)) 
+       Qty : unsigned(size(32), unit("share"), max(999,999,999)) 
+       Price : decimal(precision(10,4), unit("currency/share"))
+      Order : struct {OrderId, Qty, Price} 
+    }        
 
 Names can be build out of other names in several ways. One way is by a struct, which collects up several names into a new type. Another is by acting as models themselves.
 
-namespace Alphaville
-{
-  OrderQty : Qty
-  CancelQty : Qty
-  ExecQty : Qty
-  Order : struct {OrderId, Qty, CancelQty, ExecQty, Price }
+    namespace Alphaville
+    {
+        OrderQty : Qty
+        CancelQty : Qty
+        ExecQty : Qty
+        Order : struct {OrderId, Qty, CancelQty, ExecQty, Price }
 
-  cost(Qty, Price) : Currency 
-  {
-    return Qty * Price ;
-  }
+        cost(Qty, Price) : Currency 
+        {
+          return Qty * Price ;
+        }
 
-  o1 = {OrderQty(100), Price(10.00), OrderId("1")}  
-  print cost(o1 for OrderQty) 
-}
+        o1 = {OrderQty(100), Price(10.00), OrderId("1")}  
+        print cost(o1 for OrderQty) 
+    }
 
 
 
