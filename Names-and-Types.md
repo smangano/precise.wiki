@@ -1,6 +1,6 @@
 # Precise Types and Type Functions
 ## Native Types
-Precise defines the following built-in types. These types are members of the _precise_ namespace (namespaces will be defined shortly)
+_Precise_ defines the following built-in types. These types are members of the _precise_ namespace (namespaces will be defined shortly)
 | Type     | Default Size | Description                                                    |
 |----------|--------------|----------------------------------------------------------------|
 | char     | 8            | An ASCII character                                             |
@@ -30,9 +30,9 @@ But suppose you require a 64bit integer? This is handled in precise by the dual 
 
 `x1 : int(size(64))`
 
-Here size is a precise trait. There are many built-in traits in precise as we will now explain. 
+Here size is a _Precise_ trait. There are many built-in traits in precise as we will now explain. 
 
-In a real application we are often confronted with cases where we require an integer but our requirements dictate that this integer only take specific values. Precise provides traits to express these constraints.
+In a real application we are often confronted with cases where we require an integer but our requirements dictate that this integer only take specific values. _Precise_ provides traits to express these constraints.
 
 
     x2 : int(min(-1), max(32)) //x2 is modeled by an integer between -1 and 32  
@@ -57,7 +57,7 @@ In a real application we are often confronted with cases where we require an int
 ## Variables
 In the examples above we used variables to demonstrate how use type to create a model of some value which is associated with a symbol. These symbols are called variables. It was not just for sake of expediency that we choose short symbols like x, x1 and so on. Precise specifically restricts variables to single lower case letter symbols rolled by zero or more decimal digits. Hence these are all variables: x, y, z1, x2222 but foo is not a variable (though it may be a name -- more on that later)
 
-Variables in _precise_ play a very specific role. They are used as scratch values when you need to refer to a value in a piece if code so that you can manipulate it in some way (modify, pass to a function, assign the result of a function). As such variables are the familiar constructs you see in all high-level languages. 
+Variables in _Precise_ play a very specific role. They are used as scratch values when you need to refer to a value in a piece if code so that you can manipulate it in some way (modify, pass to a function, assign the result of a function). As such variables are the familiar constructs you see in all high-level languages. 
 
 As the examples above demonstrated, variables have types which constrain the kinds of values they can have. A variable can not be used unless it is given a type. The are two ways a variable can be associated with a type.
 
